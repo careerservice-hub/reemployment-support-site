@@ -142,6 +142,25 @@ const outputItems = [
     </div>
   </section>
 
+  <section class="ty-section" id="staff-videos" aria-labelledby="staff-videos-title">
+    <div class="ty-section-head"><h2 id="staff-videos-title">직원에게 공유할 재취업지원서비스 영상</h2></div>
+    <div class="staff-video-grid">
+      {[
+        ['oH2r1319mXc', '재취업지원서비스 2분 안내', '처음 참여하는 직원을 위한 근로자편입니다.'],
+        ['ZzIopj__7xE', '참여자는 어떤 도움을 받았을까요?', '한국소비자원의 운영 사례와 참여자의 이야기를 담았습니다.'],
+      ].map(([id, title, text], i) => (
+        <article class="staff-video-card">
+          <div class="staff-video-player"><a href={`https://www.youtube.com/watch?v=${id}`} class="video-poster" data-video-id={id} aria-label={`${title} 재생`}><img loading="lazy" width="480" height="270" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" /><span aria-hidden="true">▶</span></a></div>
+          <div class="staff-video-copy"><small>노사발전재단 공식 영상 · 2023년</small><h3>{title}</h3><p>{text}</p>
+            <div class="staff-video-actions"><a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>
+              {i === 0 ? <button type="button" data-copy-video={`https://www.youtube.com/watch?v=${id}`} hidden>직원에게 공유할 링크 복사</button> : <a href="https://www.youtube.com/watch?v=ZzIopj__7xE&amp;t=312s" target="_blank" rel="noopener noreferrer">참여자 이야기부터 보기 · 5분 12초</a>}
+            </div>{i === 0 && <span class="staff-video-status" role="status"></span>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
   <section class="ty-section" id="business-consulting-process">
     <div class="ty-section-head">
       <h2>K·JOBS가 안내하는 7단계로 제도화 가능성을 확인합니다.</h2>
@@ -221,6 +240,7 @@ const outputItems = [
         <h3 id="official-manual-title">재취업지원서비스 운영 매뉴얼</h3>
         <p>사업주와 인사·노무 담당자가 의무대상자, 서비스 제공 절차와 운영 기준을 확인할 수 있는 사업주용 매뉴얼입니다.</p>
         <small>자료 기준: 고용노동부, 2025. 4. 28. · 실제 적용 시 최신 법령과 사업 안내를 함께 확인해 주세요.</small>
+        <p class="historical-video"><a href="https://www.youtube.com/watch?v=VUn_dImzV9A" target="_blank" rel="noopener noreferrer">제도 도입 당시 설명 영상(2020년)</a><br/><small>고용노동부 공식 영상 · 현재 운영 기준이 아닌 제도 도입 배경을 살펴보는 자료입니다.</small></p>
       </div>
       <div class="official-manual-actions" aria-label="고용노동부 재취업지원서비스 운영 매뉴얼 링크">
         <a href="https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20250401955" target="_blank" rel="noopener noreferrer">고용노동부 안내 페이지</a>
@@ -329,6 +349,42 @@ const outputItems = [
     <p class="casebooks-caution">사례의 운영 시점과 현재 기준은 다를 수 있으므로 실제 적용 시 최신 법령과 사업 안내를 함께 확인해 주세요.</p>
   </section>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-video-id]').forEach(link => {
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.videoId}?autoplay=1`;
+      player.title = link.getAttribute('aria-label') || '공식 영상';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      link.replaceWith(player); player.focus();
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-video]').forEach(button => {
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const status = button.closest('article')?.querySelector('[role="status"]');
+      try { await navigator.clipboard.writeText(button.dataset.copyVideo!); if(status) status.textContent='영상 링크를 복사했습니다.'; }
+      catch { if(status) status.textContent='유튜브에서 보기 링크를 길게 누르거나 우클릭해 복사하세요.'; }
+    });
+  });
+</script>
+
+<style>
+  .staff-video-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .staff-video-card {border:1px solid #dce3e8;border-radius:20px;overflow:hidden;background:#fff;min-width:0}
+  .staff-video-player {aspect-ratio:16/9;background:#142a40}
+  .staff-video-player :global(iframe),.video-poster,.video-poster img {display:block;width:100%;height:100%;border:0}
+  .video-poster {position:relative}.video-poster img {object-fit:cover}.video-poster span {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;padding:12px 16px;color:white;background:#142a40e8}
+  .staff-video-copy {padding:clamp(16px,2vw,26px);line-height:1.55}.staff-video-copy small {color:#526374}.staff-video-copy h3 {margin:4px 0;font-size:1.25rem}.staff-video-copy p {margin:0 0 10px}
+  .staff-video-actions {display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}.staff-video-actions a,.staff-video-actions button,.historical-video a {color:#175599;text-decoration:underline;text-underline-offset:3px;font:inherit}.staff-video-actions a,.staff-video-actions button {padding:10px 0;border:0;background:none;cursor:pointer}.staff-video-status {font-size:.9rem}.official-manual-copy .historical-video {margin-top:14px}
+  @media(max-width:700px){.staff-video-grid {grid-template-columns:minmax(0,1fr)}}
+</style>
 
 <style>
   .aftercare-manual-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; margin: 32px 0; padding: 28px 32px; border: 1px solid rgba(0,0,0,.07); border-radius: 24px; background: #f8fafc; scroll-margin-top: 160px; }
