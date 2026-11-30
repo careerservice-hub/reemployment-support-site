@@ -240,12 +240,16 @@ const outputItems = [
         <h3 id="official-manual-title">재취업지원서비스 운영 매뉴얼</h3>
         <p>사업주와 인사·노무 담당자가 의무대상자, 서비스 제공 절차와 운영 기준을 확인할 수 있는 사업주용 매뉴얼입니다.</p>
         <small>자료 기준: 고용노동부, 2025. 4. 28. · 실제 적용 시 최신 법령과 사업 안내를 함께 확인해 주세요.</small>
-        <p class="historical-video"><a href="https://www.youtube.com/watch?v=VUn_dImzV9A" target="_blank" rel="noopener noreferrer">제도 도입 당시 설명 영상(2020년)</a><br/><small>고용노동부 공식 영상 · 현재 운영 기준이 아닌 제도 도입 배경을 살펴보는 자료입니다.</small></p>
+
       </div>
       <div class="official-manual-actions" aria-label="고용노동부 재취업지원서비스 운영 매뉴얼 링크">
         <a href="https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20250401955" target="_blank" rel="noopener noreferrer">고용노동부 안내 페이지</a>
         <a class="secondary" href="https://www.moel.go.kr/common/downloadFile.do?file_seq=20250402902&amp;bbs_seq=20250401955&amp;bbs_id=29&amp;file_ext=pdf" target="_blank" rel="noopener noreferrer">운영 매뉴얼 PDF</a>
       </div>
+      <a class="manual-video-link" id="manual-history-video" href="https://www.youtube.com/watch?v=VUn_dImzV9A" target="_blank" rel="noopener noreferrer" aria-label="재취업지원서비스 의무화 제도의 이해 · 약 24분 · 유튜브에서 보기 (새 창)">
+        <span class="manual-video-thumb"><img src="https://i.ytimg.com/vi/VUn_dImzV9A/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" /><span class="manual-video-badge">재생 <span aria-hidden="true">▶</span> · 약 24분</span></span>
+        <span class="manual-video-caption"><strong>재취업지원서비스 의무화 제도의 이해</strong><small>고용노동부 공식 영상 · 2020년 제작 · 제도 도입 당시 설명</small></span>
+      </a>
     </aside>
     <aside class="official-manual-card" id="reporting-manual" aria-labelledby="reporting-manual-title">
       <div class="official-manual-copy">
@@ -382,7 +386,11 @@ const outputItems = [
   .staff-video-player :global(iframe),.video-poster,.video-poster img {display:block;width:100%;height:100%;border:0}
   .video-poster {position:relative}.video-poster img {object-fit:cover}.video-poster span {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;padding:12px 16px;color:white;background:#142a40e8}
   .staff-video-copy {padding:clamp(16px,2vw,26px);line-height:1.55}.staff-video-copy small {color:#526374}.staff-video-copy h3 {margin:4px 0;font-size:1.25rem}.staff-video-copy p {margin:0 0 10px}
-  .staff-video-actions {display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}.staff-video-actions a,.staff-video-actions button,.historical-video a {color:#175599;text-decoration:underline;text-underline-offset:3px;font:inherit}.staff-video-actions a,.staff-video-actions button {padding:10px 0;border:0;background:none;cursor:pointer}.staff-video-status {font-size:.9rem}.official-manual-copy .historical-video {margin-top:14px}
+  .staff-video-actions {display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}.staff-video-actions a,.staff-video-actions button {color:#175599;text-decoration:underline;text-underline-offset:3px;font:inherit}.staff-video-actions a,.staff-video-actions button {padding:10px 0;border:0;background:none;cursor:pointer}.staff-video-status {font-size:.9rem}
+  .manual-video-link {grid-column:1/-1;min-width:0;display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr);align-items:center;gap:20px;padding-top:18px;border-top:1px solid #c8d8df;color:#17364a;text-decoration:none;scroll-margin-top:120px}
+  .manual-video-thumb {position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#162b40}.manual-video-thumb img {display:block;width:100%;height:100%;object-fit:cover}
+  .manual-video-badge {position:absolute;left:10px;bottom:10px;background:#142438ef;border-radius:20px;padding:5px 10px;color:#fff;font-size:.84rem;font-weight:700}.manual-video-caption {display:grid;gap:5px}.manual-video-caption strong {font-size:1.14rem;line-height:1.4}.manual-video-link:hover strong,.manual-video-link:focus-visible strong {text-decoration:underline}.manual-video-link:focus-visible {outline:2px solid #175599;outline-offset:4px}
+  @media(max-width:600px){.manual-video-link {grid-template-columns:minmax(0,1fr);gap:10px}}
   @media(max-width:700px){.staff-video-grid {grid-template-columns:minmax(0,1fr)}}
 </style>
 
