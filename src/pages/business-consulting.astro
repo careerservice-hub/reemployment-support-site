@@ -143,17 +143,17 @@ const outputItems = [
   </section>
 
   <section class="ty-section" id="staff-videos" aria-labelledby="staff-videos-title">
-    <div class="ty-section-head"><h2 id="staff-videos-title">직원에게 공유할 재취업지원서비스 영상</h2></div>
+    <div class="ty-section-head"><h2 id="staff-videos-title">영상으로 보는 재취업지원서비스</h2></div>
     <div class="staff-video-grid">
       {[
-        ['oH2r1319mXc', '재취업지원서비스 2분 안내', '처음 참여하는 직원을 위한 근로자편입니다.'],
+        ['oH2r1319mXc', '재취업지원서비스 2분 안내', '재취업지원서비스에 참여하면 어떤 도움을 받을 수 있는지 소개합니다.'],
         ['ZzIopj__7xE', '참여자는 어떤 도움을 받았을까요?', '한국소비자원의 운영 사례와 참여자의 이야기를 담았습니다.'],
       ].map(([id, title, text], i) => (
         <article class="staff-video-card">
           <div class="staff-video-player"><a href={`https://www.youtube.com/watch?v=${id}`} class="video-poster" data-video-id={id} aria-label={`${title} 재생`}><img loading="lazy" width="480" height="270" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" /><span aria-hidden="true">▶</span></a></div>
           <div class="staff-video-copy"><small>노사발전재단 공식 영상 · 2023년</small><h3>{title}</h3><p>{text}</p>
             <div class="staff-video-actions"><a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>
-              {i === 0 ? <button type="button" data-copy-video={`https://www.youtube.com/watch?v=${id}`} hidden>직원에게 공유할 링크 복사</button> : <a href="https://www.youtube.com/watch?v=ZzIopj__7xE&amp;t=312s" target="_blank" rel="noopener noreferrer">참여자 이야기부터 보기 · 5분 12초</a>}
+              {i === 0 ? <button type="button" data-copy-video={`https://www.youtube.com/watch?v=${id}`} hidden>영상 링크 복사</button> : <a href="https://www.youtube.com/watch?v=ZzIopj__7xE&amp;t=312s" target="_blank" rel="noopener noreferrer">참여자 이야기부터 보기 · 5분 12초</a>}
             </div>{i === 0 && <span class="staff-video-status" role="status"></span>}
           </div>
         </article>
