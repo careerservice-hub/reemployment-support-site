@@ -19,6 +19,7 @@ const contentLastModified = {
   ...Object.fromEntries(casebooks.map(item => [`/casebooks/${item.id}/`, casebookPublishedAt])),
   '/contact/': '2026-07-30',
   '/employment-support/': '2026-11-05',
+  '/midlife-courses/': '2026-12-07',
   '/faq/': '2026-11-02',
   '/news-trends/': '2026-10-01',
   '/policy-updates/': '2026-11-05',
