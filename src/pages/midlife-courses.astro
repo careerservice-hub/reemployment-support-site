@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Home05Header from '../components/Home05Header.astro';
+import '../styles/home05.css';
+const list = 'https://www.elifeplan.or.kr/course/course_list.jsp';
+const categories = [['전직지원(온라인)',8],['생애경력설계(온라인)',9],['시행지원 사업설명회',21],['집합교육',2],['센터알리미',3]] as const;
+// Verified snapshot, not a live feed. Source: 중장년내일센터 수강신청 > 전체과정.
+const courses = [
+  {id:168, title:'[통합] 중장년 생애경력설계 프로그램', duration:'30일', fee:'무료'},
+  {id:127, title:'전직지원프로그램', duration:'30일', fee:'무료'},
+  {id:163, title:'[(사)부천지역노사발전협의회] 전직지원프로그램', duration:'30일', fee:'무료'}
+];
+const external = {target:'_blank', rel:'noopener noreferrer'};
+---
+<BaseLayout title="중장년 교육과정" description="중장년내일센터의 교육 분류와 개별 과정을 확인하고, 센터의 과정 상세·수강신청 페이지로 바로 이동하세요.">
+  <Home05Header slot="home-header" />
+  <div class="catalog" slot="home-intro">
+    <section class="intro"><div class="inner"><div class="crumb"><a href="/">홈</a>　/　중장년 교육과정</div><p class="source">중장년내일센터</p><h1>중장년 교육과정</h1><p>관심 있는 과정을 선택하세요. 자세한 내용 확인과 수강신청은 중장년내일센터에서 하실 수 있습니다.</p></div></section>
+    <div class="inner content">
+      <section aria-labelledby="category-title"><div class="heading"><h2 id="category-title">분류별 바로가기</h2><a class="all" href={list} {...external}>전체과정 ↗</a></div>
+        <div class="categories">{categories.map(([name,id]) => <a href={`${list}?cid=${id}`} {...external}>{name}<span aria-hidden="true">↗</span></a>)}</div>
+      </section>
+      <section aria-labelledby="course-title"><div class="heading"><h2 id="course-title">교육과정</h2><small>2026. 12. 7. 기준</small></div>
+        <div class="cards">{courses.map(c => <a class="course" href={`https://www.elifeplan.or.kr/course/course_view.jsp?id=${c.id}&`} {...external}><div class="photo"><img src={`/assets/midlife-courses/${c.id}.webp`} alt="" width="719" height="480" /></div><div class="info"><h3>{c.title}</h3><p>교육기간 : {c.duration}　·　교육비 : {c.fee}</p><strong>과정 상세 보기 ↗</strong></div></a>)}</div>
+      </section>
+      <p class="credit">출처: 중장년내일센터 수강신청 · ↗ 표시가 있는 항목은 센터 홈페이지에서 새 창으로 열립니다.</p>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+.catalog{color:#172d30;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;background:white}.catalog *{box-sizing:border-box}.catalog a{color:inherit;text-decoration:none}.catalog a:focus-visible{outline:3px solid #146caa;outline-offset:3px}.inner{max-width:1120px;margin:auto;padding:0 40px}.intro{margin:0;background:#f3f4ec;border-bottom:1px solid #e0e4d9;padding:24px 0 30px}.crumb,small,.credit{font-size:13px;color:#586961}.catalog p{margin:0;color:#425550}.intro .source{color:#32655c;font-size:14px;font-weight:700;margin:22px 0 2px}.catalog h1,.catalog h2,.catalog h3{font-family:inherit;color:inherit;line-height:1.25;max-width:none;margin:0;letter-spacing:-.045em}.catalog h1{font-size:clamp(34px,4.2vw,52px);margin-bottom:10px}.content section{margin:0;padding:0}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}.catalog h2{font-size:24px}.all,.info strong{font-size:14px;color:#125e56!important;font-weight:700}.all{display:inline-flex;min-height:44px;align-items:center}.categories,.cards{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}.categories a,.course{border:1px solid #cdd8d2;border-radius:7px}.categories a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;padding:10px 12px;font-size:15px;font-weight:650}.categories a span{color:#216a5e}.categories a:hover,.course:hover{border-color:#216a5e;background:#f5faf7}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.course,.info{display:flex;flex-direction:column}.course{overflow:hidden;border-radius:9px}.photo{height:140px;background:#f4f6f4;border-bottom:1px solid #d3dcd7}.photo img{display:block;width:100%;height:100%;object-fit:contain}.info{padding:16px 18px;flex:1}.catalog h3{font-size:18px;line-height:1.4;margin-bottom:10px}.info p{margin-top:auto;font-size:14px}.info strong{border-top:1px solid #e0e6e1;margin-top:13px;padding-top:10px}.catalog .credit{margin:24px 0 0;border-top:1px solid #dee5df;padding:13px 0 24px}@media(max-width:900px){.inner{padding:0 20px}.categories{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.categories{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.intro{padding:20px 0 24px}.categories a{font-size:14px}.photo{height:auto;aspect-ratio:2.3}.heading{margin-top:22px}}
+</style>
