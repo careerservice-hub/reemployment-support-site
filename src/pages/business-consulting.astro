@@ -72,31 +72,6 @@ const outputItems = [
     </div>
   </section>
 
-  <section class="ty-section page-next-actions business-guide-entry" aria-labelledby="business-guide-entry-title">
-    <div class="ty-note-panel">
-      <div>
-        <p class="ty-comment">기업 담당자 빠른 안내</p>
-        <h2 id="business-guide-entry-title">재취업지원서비스 기업컨설팅을 처음 검토하나요?</h2>
-        <p>지원대상, 기초·전문·공동컨설팅의 차이, 7단계 진행절차와 기업 준비자료를 한 페이지에서 확인할 수 있습니다.</p>
-        <p><a href="#company-staff-training">참여기업 담당자 연수 확인</a></p>
-      </div>
-      <div class="page-next-actions-grid" aria-label="기업컨설팅 상세 안내">
-        <a class="primary" href="/business-consulting-guide/">
-          <strong>기업컨설팅 종합 안내</strong>
-          <span>대상·유형·절차·준비자료 확인</span>
-        </a>
-        <a href="/faq/#consulting-faq-title">
-          <strong>기업컨설팅 FAQ</strong>
-          <span>비용·기간·신청 전 질문 확인</span>
-        </a>
-        <a href="/contact/#consultation-request">
-          <strong>신청 전 상담</strong>
-          <span>기업 상황과 준비자료 확인</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="ty-section recruitment-notice" aria-labelledby="recruitment-title">
     <div class="ty-section-head">
       <p class="ty-comment">2026년 기업컨설팅 모집 안내</p>
@@ -124,6 +99,31 @@ const outputItems = [
     </details>
   </section>
 
+  <section class="ty-section page-next-actions business-guide-entry" aria-labelledby="business-guide-entry-title">
+    <div class="ty-note-panel">
+      <div>
+        <p class="ty-comment">기업 담당자 빠른 안내</p>
+        <h2 id="business-guide-entry-title">재취업지원서비스 기업컨설팅을 처음 검토하나요?</h2>
+        <p>지원대상, 기초·전문·공동컨설팅의 차이, 단일기업의 7단계 진행절차와 기업 준비자료를 한 페이지에서 확인할 수 있습니다.</p>
+        <p><a href="#company-staff-training">참여기업 담당자 연수 확인</a></p>
+      </div>
+      <div class="page-next-actions-grid" aria-label="기업컨설팅 상세 안내">
+        <a class="primary" href="/business-consulting-guide/">
+          <strong>기업컨설팅 종합 안내</strong>
+          <span>대상·유형·절차·준비자료 확인</span>
+        </a>
+        <a href="/faq/#consulting-faq-title">
+          <strong>기업컨설팅 FAQ</strong>
+          <span>비용·기간·신청 전 질문 확인</span>
+        </a>
+        <a href="/contact/#consultation-request">
+          <strong>신청 전 상담</strong>
+          <span>기업 상황과 준비자료 확인</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="ty-section">
     <div class="ty-section-head">
       <h2>기업의 제도화 준비를 확인합니다.</h2>
@@ -135,45 +135,6 @@ const outputItems = [
           <strong>{title}</strong>
           <BusinessInlineDetails id={`readiness-${title}-detail`}>
             <strong>{title}</strong>
-            <p>{detail}</p>
-          </BusinessInlineDetails>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="ty-section" id="staff-videos" aria-labelledby="staff-videos-title">
-    <div class="ty-section-head"><h2 id="staff-videos-title">영상으로 보는 재취업지원서비스</h2></div>
-    <div class="staff-video-grid">
-      {[
-        ['oH2r1319mXc', '재취업지원서비스 2분 안내', '재취업지원서비스에 참여하면 어떤 도움을 받을 수 있는지 소개합니다.'],
-        ['ZzIopj__7xE', '참여자는 어떤 도움을 받았을까요?', '한국소비자원의 운영 사례와 참여자의 이야기를 담았습니다.'],
-      ].map(([id, title, text], i) => (
-        <article class="staff-video-card">
-          <div class="staff-video-player"><a href={`https://www.youtube.com/watch?v=${id}`} class="video-poster" data-video-id={id} aria-label={`${title} 재생`}><img loading="lazy" width="480" height="270" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" /><span aria-hidden="true">▶</span></a></div>
-          <div class="staff-video-copy"><small>노사발전재단 공식 영상 · 2023년</small><h3>{title}</h3><p>{text}</p>
-            <div class="staff-video-actions"><a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>
-              {i === 0 ? <button type="button" data-copy-video={`https://www.youtube.com/watch?v=${id}`} hidden>영상 링크 복사</button> : <a href="https://www.youtube.com/watch?v=ZzIopj__7xE&amp;t=312s" target="_blank" rel="noopener noreferrer">참여자 이야기부터 보기 · 5분 12초</a>}
-            </div>{i === 0 && <span class="staff-video-status" role="status"></span>}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="ty-section" id="business-consulting-process">
-    <div class="ty-section-head">
-      <h2>K·JOBS가 안내하는 7단계로 제도화 가능성을 확인합니다.</h2>
-      <p>아래 7단계는 기업 현황 진단, 운영체계 설계와 파일럿 검증을 거쳐 자체 시행과 반복 개선이 가능한 제도화 기반으로 연결하는 K·JOBS의 단일기업 컨설팅 안내 흐름입니다. 실제 일정과 세부 범위는 노사발전재단의 해당 연도 사업 안내와 기업별 협의를 기준으로 확정합니다.</p>
-    </div>
-    <div class="ty-process-list seven">
-      {steps.map(([num, title, body, detail]) => (
-        <article class="business-inline-card">
-          <span>{num}</span>
-          <h3>{title}</h3>
-          <p>{body}</p>
-          <BusinessInlineDetails id={`step-${num}-detail`}>
-            <strong>{title} 단계</strong>
             <p>{detail}</p>
           </BusinessInlineDetails>
         </article>
@@ -193,6 +154,26 @@ const outputItems = [
           <p>{body}</p>
           <BusinessInlineDetails id={`support-${title}-detail`}>
             <strong>{title}</strong>
+            <p>{detail}</p>
+          </BusinessInlineDetails>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="ty-section" id="business-consulting-process">
+    <div class="ty-section-head">
+      <h2>단일기업 컨설팅은 7단계로 진행합니다.</h2>
+      <p>아래 7단계는 기업 현황 진단, 운영체계 설계와 파일럿 검증을 거쳐 자체 시행과 반복 개선이 가능한 제도화 기반으로 연결하는 K·JOBS의 단일기업 컨설팅 안내 흐름입니다. 실제 일정과 세부 범위는 노사발전재단의 해당 연도 사업 안내와 기업별 협의를 기준으로 확정합니다.</p>
+    </div>
+    <div class="ty-process-list seven">
+      {steps.map(([num, title, body, detail]) => (
+        <article class="business-inline-card">
+          <span>{num}</span>
+          <h3>{title}</h3>
+          <p>{body}</p>
+          <BusinessInlineDetails id={`step-${num}-detail`}>
+            <strong>{title} 단계</strong>
             <p>{detail}</p>
           </BusinessInlineDetails>
         </article>
@@ -293,47 +274,30 @@ const outputItems = [
     </div>
   </section>
 
-  <section id="employment-support" class="ty-section" aria-labelledby="employment-support-title">
-    <div class="ty-section-head">
-      <p class="ty-comment">관련 고용지원제도</p>
-      <h2 id="employment-support-title">계속고용·일경험·채용 지원도 함께 살펴보세요.</h2>
-      <p>기업 상황에 따라 검토할 수 있는 별도 사업입니다. 기업컨설팅 참여만으로 지원이 결정되지는 않으며, 각 사업의 대상과 신청 절차를 확인해야 합니다.</p>
-      <p><a class="ty-inline-link" href="/employment-support/">관련 고용지원제도 보기</a></p>
+  <section class="ty-section" id="staff-videos" aria-labelledby="staff-videos-title">
+    <div class="ty-section-head"><h2 id="staff-videos-title">영상으로 보는 재취업지원서비스</h2></div>
+    <div class="staff-video-grid">
+      {[
+        ['oH2r1319mXc', '재취업지원서비스 2분 안내', '재취업지원서비스에 참여하면 어떤 도움을 받을 수 있는지 소개합니다.'],
+        ['ZzIopj__7xE', '참여자는 어떤 도움을 받았을까요?', '한국소비자원의 운영 사례와 참여자의 이야기를 담았습니다.'],
+      ].map(([id, title, text], i) => (
+        <article class="staff-video-card">
+          <div class="staff-video-player"><a href={`https://www.youtube.com/watch?v=${id}`} class="video-poster" data-video-id={id} aria-label={`${title} 재생`}><img loading="lazy" width="480" height="270" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" /><span aria-hidden="true">▶</span></a></div>
+          <div class="staff-video-copy"><small>노사발전재단 공식 영상 · 2023년</small><h3>{title}</h3><p>{text}</p>
+            <div class="staff-video-actions"><a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>
+              {i === 0 ? <button type="button" data-copy-video={`https://www.youtube.com/watch?v=${id}`} hidden>영상 링크 복사</button> : <a href="https://www.youtube.com/watch?v=ZzIopj__7xE&amp;t=312s" target="_blank" rel="noopener noreferrer">참여자 이야기부터 보기 · 5분 12초</a>}
+            </div>{i === 0 && <span class="staff-video-status" role="status"></span>}
+          </div>
+        </article>
+      ))}
     </div>
-  </section>
-
-  <section class="ty-section" aria-labelledby="employment-case-note-title">
-    <aside class="official-manual-card">
-      <div class="official-manual-copy">
-        <p class="official-manual-label">관련 해설 · 고용유지와 인력운영</p>
-        <h2 id="employment-case-note-title">노사문화 대상 후보사례에서 살펴볼 인력운영 질문</h2>
-        <p>전환배치와 역할 조정, 노사협의 사례를 바탕으로 중장년의 경험 활용과 경력설계 지원을 점검해 보세요.</p>
-        <small>고용노동부 2026.09.10 공개검증 자료 기반 · 수상 확정 전 후보사례이며 재취업지원서비스 수행사례와는 구분됩니다.</small>
-      </div>
-      <div class="official-manual-actions">
-        <a href="/policy-updates/labor-culture-employment-retention-2026/">사례 해설과 점검사항 보기</a>
-      </div>
-    </aside>
-  </section>
-
-  <section class="ty-section" aria-labelledby="excellent-companies-note-title">
-    <aside class="official-manual-card">
-      <div class="official-manual-copy">
-        <p class="official-manual-label">관련 해설 · 재취업지원서비스 우수기업</p>
-        <h2 id="excellent-companies-note-title">2026년 우수기업 선정 사례로 살펴보는 운영체계</h2>
-        <p>공동 운영의 역할 분담, 근로자의 서비스 선택과 참여시간, 사내 규정·예산을 연결하는 점검사항을 확인해 보세요.</p>
-        <small>고용노동부·노사발전재단 원자료 발표 2026.09.15 · 공식 선정 결과를 바탕으로 한 실무 해설입니다.</small>
-      </div>
-      <div class="official-manual-actions">
-        <a href="/policy-updates/excellent-companies-2026/">우수기업 선정 해설 보기</a>
-      </div>
-    </aside>
   </section>
 
   <section id="official-casebooks" class="ty-section official-casebooks" aria-labelledby="official-casebooks-title">
     <p class="ty-comment">노사발전재단 공식 자료</p>
     <h2 id="official-casebooks-title">재취업지원서비스 우수사례집</h2>
     <p class="casebooks-intro">노사발전재단이 발간한 우수사례집에서 기업의 재취업지원서비스 시행과 컨설팅 사례를 살펴보세요.</p>
+    <a class="case-directory-link" href="/casebooks/">기업·기관 63곳의 사례를 업종·도입 과제로 찾기</a>
     <ul class="casebooks-grid">
       {[
         ['2025년 재취업지원서비스 기업컨설팅 우수사례집', '2025.12.04', '11764828906733'],
@@ -352,6 +316,55 @@ const outputItems = [
     </ul>
     <p class="casebooks-caution">사례의 운영 시점과 현재 기준은 다를 수 있으므로 실제 적용 시 최신 법령과 사업 안내를 함께 확인해 주세요.</p>
   </section>
+
+  <section class="ty-section related-reading" aria-labelledby="excellent-companies-note-title">
+    <aside class="official-manual-card">
+      <div class="official-manual-copy">
+        <p class="official-manual-label">관련 해설 · 재취업지원서비스 우수기업</p>
+        <h2 id="excellent-companies-note-title">2026년 우수기업 선정 사례로 살펴보는 운영체계</h2>
+        <p>공동 운영의 역할 분담, 근로자의 서비스 선택과 참여시간, 사내 규정·예산을 연결하는 점검사항을 확인해 보세요.</p>
+        <small>고용노동부·노사발전재단 원자료 발표 2026.09.15 · 공식 선정 결과를 바탕으로 한 실무 해설입니다.</small>
+      </div>
+      <div class="official-manual-actions">
+        <a href="/policy-updates/excellent-companies-2026/">우수기업 선정 해설 보기</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="ty-section related-reading" aria-labelledby="employment-case-note-title">
+    <aside class="official-manual-card">
+      <div class="official-manual-copy">
+        <p class="official-manual-label">관련 해설 · 고용유지와 인력운영</p>
+        <h2 id="employment-case-note-title">노사문화 대상 후보사례에서 살펴볼 인력운영 질문</h2>
+        <p>전환배치와 역할 조정, 노사협의 사례를 바탕으로 중장년의 경험 활용과 경력설계 지원을 점검해 보세요.</p>
+        <small>고용노동부 2026.09.10 공개검증 자료 기반 · 수상 확정 전 후보사례이며 재취업지원서비스 수행사례와는 구분됩니다.</small>
+      </div>
+      <div class="official-manual-actions">
+        <a href="/policy-updates/labor-culture-employment-retention-2026/">사례 해설과 점검사항 보기</a>
+      </div>
+    </aside>
+  </section>
+
+  <section id="employment-support" class="ty-section related-reading" aria-labelledby="employment-support-title">
+    <div class="official-manual-card">
+      <div class="official-manual-copy">
+      <p class="official-manual-label">관련 고용지원제도</p>
+      <h2 id="employment-support-title">계속고용·일경험·채용 지원도 함께 살펴보세요.</h2>
+      <p>기업 상황에 따라 검토할 수 있는 별도 사업입니다. 기업컨설팅 참여만으로 지원이 결정되지는 않으며, 각 사업의 대상과 신청 절차를 확인해야 합니다.</p>
+      </div>
+      <div class="official-manual-actions"><a href="/employment-support/">관련 고용지원제도 보기</a></div>
+    </div>
+  </section>
+<style is:inline>
+  main .related-reading.ty-section { padding-block: clamp(22px, 3.5vw, 44px); }
+  main .related-reading .official-manual-card { margin: 0; padding: clamp(20px, 3vw, 32px); gap: 18px 32px; border: 1px solid #dce3e8; border-radius: 20px; background: #fff; box-shadow: none; }
+  main .related-reading .official-manual-label { color: #465a6b; }
+  main .related-reading .official-manual-copy h2 { margin: 0; color: #17364a; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.4; word-break: keep-all; }
+  main .related-reading .official-manual-actions a, main .case-directory-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid #b6cde2; border-radius: 12px; background: #f1f6fa; color: #175b91; font-size: .95rem; font-weight: 650; text-decoration: none; }
+  main .case-directory-link { margin-top: 14px; }
+  main .related-reading .official-manual-actions a:hover, main .case-directory-link:hover { background: #e1eef9; text-decoration: underline; }
+  main .related-reading .official-manual-actions a:focus-visible, main .case-directory-link:focus-visible { outline: 3px solid #175b91; outline-offset: 3px; }
+</style>
 </BaseLayout>
 
 <script>
