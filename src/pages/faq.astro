@@ -344,17 +344,39 @@ const faqJsonLd = {
     <a href="/contact/#consultation-request">상담신청으로 확인</a>
   </section>
 
-  <section class="ty-section faq-note" aria-label="상담 전 확인">
-    <div class="ty-note-panel">
-      <h2>원하는 답을 찾지 못했다면 상담신청으로 확인하세요.</h2>
-      <p>궁금한 내용을 남겨 주시면 대상 여부와 신청 절차를 안내해 드립니다. 주민등록번호 등 민감정보는 입력하지 마세요.</p>
-      <div class="faq-actions" aria-label="서비스별 다음 단계">
-        <a href="/contact/#consultation-request">기업컨설팅 상담신청</a>
-        <a class="primary" href="/career-planning/#career-application-title">커리어플래닝 개인 신청</a>
-        <a href="/contact/#consultation-request">커리어플래닝 기업 운영 문의</a>
+  <section class="ty-section faq-note" aria-labelledby="faq-next-title">
+    <div class="faq-next">
+      <h2 id="faq-next-title">어떤 도움이 필요하신가요?</h2>
+      <p class="faq-next-intro">기업 담당자는 도입·운영 상담을, 개인은 커리어플래닝 신청을 선택해 주세요.</p>
+      <div class="faq-next-grid">
+        <div class="faq-next-card">
+          <h3>기업 담당자</h3>
+          <p>재취업지원서비스 도입이나 임직원 대상 커리어플래닝 운영을 상담할 수 있습니다.</p>
+          <a href="/contact/#consultation-request">기업 상담·운영 문의</a>
+        </div>
+        <div class="faq-next-card">
+          <h3>개인 신청자</h3>
+          <p>커리어플래닝 참여 조건과 제출서류를 확인하고 신청할 수 있습니다.</p>
+          <a href="/career-planning/#career-application-title">개인 신청 방법 확인</a>
+        </div>
       </div>
+      <p class="faq-next-privacy">주민등록번호 등 민감정보는 입력하지 마세요.</p>
     </div>
   </section>
+  <style is:inline>
+    .faq-next { margin-inline: auto; padding: clamp(20px, 4vw, 48px); border: 1px solid #dbe2e8; border-radius: 24px; background: #fff; text-align: left; color: #1d1d1f; }
+    .faq-next #faq-next-title { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; letter-spacing: -.04em; }
+    .faq-next .faq-next-intro { margin: 8px 0 0; color: #495565; font-size: 1rem; line-height: 1.65; }
+    .faq-next-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .faq-next-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(18px, 2.4vw, 26px); border: 1px solid #dfe5eb; border-radius: 16px; background: #f7f9fb; }
+    .faq-next-card h3 { margin: 0; font-size: 1.18rem; line-height: 1.4; }
+    .faq-next-card p { margin: 0 0 10px; color: #495565; font-size: 1rem; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+    .faq-next-card a { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: auto; padding: 9px 18px; border-radius: 12px; background: #0066c2; color: #fff; font-size: 1rem; font-weight: 650; text-decoration: none; }
+    .faq-next-card a:hover { background: #004d93; }
+    .faq-next-card a:focus-visible { outline: 3px solid #154f82; outline-offset: 3px; }
+    .faq-next .faq-next-privacy { margin: 18px 0 0; color: #53606b; font-size: .9rem; line-height: 1.6; }
+    @media (max-width: 640px) { .faq-next-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 18px; } .faq-next-card a { width: 100%; } }
+  </style>
 
   <style is:inline>
     .consulting-faq-answer .case-evidence { margin-top: 16px; padding: 14px 18px; border-left: 3px solid #9cbad6; border-radius: 0 12px 12px 0; background: #f4f7fa; }
