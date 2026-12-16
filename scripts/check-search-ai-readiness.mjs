@@ -46,8 +46,8 @@ for (const url of urls) {
   if (new URL(url).pathname === '/policy-updates/') {
     const collection = nodes.find((node) => node['@type'] === 'CollectionPage');
     const itemList = nodes.find((node) => node['@type'] === 'ItemList');
-    if (collection?.hasPart?.length !== 9) failures.push('/policy-updates/: CollectionPage.hasPart must contain 9 articles');
-    if (itemList?.numberOfItems !== 9) failures.push('/policy-updates/: ItemList must contain 9 articles');
+    if (collection?.hasPart?.length !== 10) failures.push('/policy-updates/: CollectionPage.hasPart must contain 10 articles');
+    if (itemList?.numberOfItems !== 10) failures.push('/policy-updates/: ItemList must contain 10 articles');
   }
 }
 

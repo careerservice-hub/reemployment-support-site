@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const sourceUrl = 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20348';
+const sourcePdfUrl = 'https://www.moel.go.kr/common/downloadFile.do?file_seq=20261200428&bbs_seq=20348&bbs_id=12&file_ext=pdf';
+const sourceHwpxUrl = 'https://www.moel.go.kr/common/downloadFile.do?file_seq=20261200427&bbs_seq=20348&bbs_id=12&file_ext=hwpx';
+const proposalUrl = 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19885';
+const canonicalUrl = 'https://www.careerservice.co.kr/policy-updates/enterprise-course-budget-2027-approved/';
+const headline = '2027년 재취업지원서비스 기업과정 신설 예산 확정…6억원·3,000명 규모';
+const description = '2027년 재취업지원서비스 기업과정 예산 6억원이 확정됐습니다. 지원 규모는 3,000명입니다. 재직근로자가 회사에 물어볼 사항과 기업이 후속 공고에서 확인할 내용을 안내합니다.';
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description,
+  datePublished: '2026-12-16',
+  dateModified: '2026-12-16',
+  inLanguage: 'ko-KR',
+  mainEntityOfPage: canonicalUrl,
+  author: { '@type': 'Organization', name: '케이잡스 K·JOBS' },
+  publisher: { '@id': 'https://www.careerservice.co.kr/#organization' },
+  about: ['재취업지원서비스 기업과정', '2027년 고용노동부 확정예산', '중장년 재취업 지원'],
+  citation: [sourceUrl, sourcePdfUrl, sourceHwpxUrl, proposalUrl],
+};
+---
+<BaseLayout title="2027년 재취업지원서비스 기업과정 신설 예산 확정" description={description} jsonLd={articleJsonLd}>
+  <article class="policy-article">
+    <header class="policy-article-header">
+      <nav class="policy-breadcrumb" aria-label="현재 위치">
+        <a href="/policy-updates/">정책·제도 업데이트</a><span aria-hidden="true">/</span><span>국회 확정예산</span>
+      </nav>
+      <p class="ty-comment">재취업지원서비스 기업과정 · 국회 의결</p>
+      <h1>{headline}</h1>
+      <p class="ty-lead">고용노동부가 12월 3일 발표한 2027년도 확정예산에 재취업지원서비스 기업과정 신설 예산이 반영됐습니다. 예산과 지원 규모는 9월 정부안과 같습니다.</p>
+      <div class="policy-date-row">
+        <span>보도참고자료 발표 2026.12.03</span>
+        <span>확인 기준 2026.12.16</span>
+      </div>
+    </header>
+
+    <aside class="policy-status-note" aria-label="예산 확정과 참여 신청의 구분">
+      <strong>이번 발표는 참여자 모집 공고가 아닙니다.</strong>
+      <p>3,000명은 기업과정 전체의 지원 규모입니다. 어느 기업의 근로자가 언제, 어떻게 신청할 수 있는지는 별도 사업공고에서 확인해야 합니다.</p>
+    </aside>
+
+    <section class="policy-article-section">
+      <p class="policy-section-label">국회 의결 결과</p>
+      <h2>중장년층취업지원 예산 중 6억원이 기업과정에 배정됐습니다.</h2>
+      <p>고용노동부는 중장년의 경력전환과 재취업을 돕기 위해 생애경력설계와 재취업 지원 등을 묶어 제공하는 ‘중장년층취업지원’에 242억원을 편성했습니다. 이 중 새로 마련한 <b>재취업지원서비스 기업과정은 6억원, 3,000명 규모</b>입니다.</p>
+      <p>9월 4일에는 정부가 예산안을 발표했고, 12월 3일에는 고용노동부가 국회 의결 결과를 발표했습니다. 두 자료 모두 기업별 배정 인원이나 개인별 지원 금액은 제시하지 않았습니다.</p>
+      <p><a class="ty-inline-link" href="/policy-updates/enterprise-course-budget-2027/">9월 정부 예산안 해설 보기</a></p>
+    </section>
+
+    <section class="policy-article-section">
+      <p class="policy-section-label">재직근로자를 위한 안내</p>
+      <h2>퇴직 전에 우리 회사에서 어떤 도움을 받을 수 있을까요?</h2>
+      <p>새 기업과정과 별개로, 회사가 이미 운영하는 재취업지원서비스가 있는지 인사팀에 물어보세요. 퇴직 후 하고 싶은 일이나 지금까지의 경험을 살릴 수 있는 직무가 고민이라면 이렇게 문의할 수 있습니다.</p>
+      <p><b>“제가 해 온 일을 바탕으로 퇴직 후 어떤 일을 할 수 있을지 상담받고 싶습니다. 우리 회사에도 재직 중에 참여할 수 있는 재취업지원서비스가 있나요?”</b></p>
+      <p>운영 중인 과정이 있다면 참여 대상과 신청 시기, 근무시간 중에 참여할 수 있는지도 함께 확인하세요. 다른 회사의 사례를 참고하면 어떤 지원이 필요한지 구체적으로 설명하는 데 도움이 됩니다.</p>
+      <p><a class="ty-inline-link" href="/casebooks/">다른 회사의 재취업지원서비스 사례 보기</a></p>
+    </section>
+
+    <section class="policy-article-section">
+      <p class="policy-section-label">기업 담당자를 위한 안내</p>
+      <h2>근로자의 요청과 사업공고에서 확인할 사항을 나눠 보세요.</h2>
+      <p>먼저 퇴직예정자가 원하는 상담이나 교육이 무엇인지, 교대근무 등으로 참여가 어려운 시간대가 있는지 파악해 보세요. 현재 회사가 제공할 수 있는 지원부터 안내할 수 있습니다.</p>
+      <p>기업과정의 지원 대상, 운영기관, 과정 구성, 비용 부담과 신청 일정은 후속 공고에서 확인하세요. 기업과정 참여가 법령상 의무 이행으로 인정되는지는 예산 자료만으로 판단할 수 없습니다.</p>
+    </section>
+
+    <section class="policy-article-section policy-kjobs-view">
+      <p class="policy-section-label">K·JOBS 해설</p>
+      <h2>직무에 따라 필요한 지원은 다를 수 있습니다.</h2>
+      <p>같은 시기에 퇴직하더라도 한 사람은 비슷한 직무로 다시 취업할 곳을 찾고, 다른 사람은 새로운 분야로 옮기기 위해 어떤 교육을 받아야 할지 고민합니다. 회사에서 지원을 준비할 때는 근로자가 다음 일자리를 찾는 과정에서 어디에 어려움을 느끼는지부터 듣는 것이 좋습니다.</p>
+    </section>
+
+    <section class="policy-source-box" aria-labelledby="source-title">
+      <h2 id="source-title">자료 출처</h2>
+      <dl>
+        <div><dt>원자료</dt><dd>「2027년도 고용노동부 예산 국회 의결」 보도참고자료</dd></div>
+        <div><dt>발표기관</dt><dd>고용노동부</dd></div>
+        <div><dt>발표일</dt><dd>2026년 12월 3일</dd></div>
+        <div><dt>확인 위치</dt><dd>첨부 PDF 7쪽, 중장년 ‘중장년층취업지원’ 항목</dd></div>
+        <div><dt>비교 자료</dt><dd><a class="ty-inline-link" href={proposalUrl} target="_blank" rel="noopener noreferrer">9월 4일 고용노동부 예산안 보도자료</a> (첨부 PDF 3쪽)</dd></div>
+      </dl>
+      <div class="policy-source-actions">
+        <a class="ty-inline-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">고용노동부 원문 보기</a>
+        <a class="ty-inline-link" href={sourcePdfUrl} target="_blank" rel="noopener noreferrer">첨부 PDF 내려받기</a>
+        <a class="ty-inline-link" href={sourceHwpxUrl} target="_blank" rel="noopener noreferrer">첨부 HWPX 내려받기</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

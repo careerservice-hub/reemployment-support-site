@@ -40,9 +40,13 @@ try {
     const text = await panel.innerText();
     for (const copy of exactCopy) assert(text.includes(copy), copy);
     assert.equal(await panel.locator('details, [hidden]').count(), 0);
-    assert.equal(await page.locator('.policy-row').count(), 7);
+    assert.equal(await page.locator('.policy-row').count(), 10);
+    const adopted = '/policy-updates/enterprise-course-budget-2027-approved/';
+    assert.equal(await page.locator('.policy-row').first().locator('a').first().getAttribute('href'), adopted);
+    assert.equal(await panel.locator(`a[href="${adopted}"]`).count(), 1);
+    assert(text.includes('6억원') && text.includes('3,000명'));
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.flatMap(n => JSON.parse(n.textContent)));
-    assert.equal(schemas.find(s => s['@type'] === 'ItemList').numberOfItems, 7);
+    assert.equal(schemas.find(s => s['@type'] === 'ItemList').numberOfItems, 10);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.careerservice.co.kr/policy-updates/');
     const geometry = await page.evaluate(() => {
       const box = s => document.querySelector(s).getBoundingClientRect().toJSON();
@@ -66,7 +70,7 @@ try {
     assert(await page.locator('#policy-empty').isVisible());
     assert(await panel.isVisible());
     await page.locator('#policy-reset').click();
-    assert.equal(await page.locator('.policy-row:visible').count(), 7);
+    assert.equal(await page.locator('.policy-row:visible').count(), 10);
     assert.equal(await page.locator('#policy-search').inputValue(), '');
     assert.equal(await page.locator('#policy-page-info').innerText(), '1 / 1 페이지');
     assert(await page.locator('#policy-pagination button').first().isDisabled());

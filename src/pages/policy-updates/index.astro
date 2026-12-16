@@ -9,6 +9,14 @@ const container = await AstroContainer.create();
 
 const articles = [
   {
+    id: 10,
+    href: '/policy-updates/enterprise-course-budget-2027-approved/',
+    category: '국회 확정예산',
+    title: '2027년 재취업지원서비스 기업과정 신설 예산 확정…6억원·3,000명 규모',
+    summary: '국회에서 확정된 기업과정 예산과 재직근로자가 회사에 물어볼 사항, 기업 담당자가 후속 공고에서 확인할 내용을 구분했습니다.',
+    sourceDate: '보도참고자료 발표 2026.12.03',
+  },
+  {
     id: 9,
     href: '/policy-updates/legacy-employment-extension-grant-repeal-2026/',
     category: '고용지원제도 구분',
@@ -46,7 +54,7 @@ const articles = [
     href: '/policy-updates/enterprise-course-budget-2027/',
     category: '정부 예산안',
     title: '2027년 재취업지원서비스 기업과정 신설 추진: 정부 예산안에 담긴 기업 지원 방향',
-    summary: '고용노동부가 2027년 예산안에 재취업지원서비스 기업과정 신설 계획을 담았습니다. 예산안의 지원 방향과 기업이 후속 공고에서 확인할 사항을 정리했습니다.',
+    summary: '9월 정부 예산안에 담긴 기업과정 신설 계획을 다룬 글입니다. 12월 국회 의결 결과는 본문 상단의 후속 해설에서 확인하세요.',
     sourceDate: '보도자료 발표 2026.09.04',
   },
   {
@@ -105,7 +113,7 @@ const policyListJsonLd = {
   '@type': 'ItemList',
   name: 'K·JOBS 정책·제도 업데이트',
   numberOfItems: articles.length,
-  itemListElement: articles.map((article, index) => ({
+  itemListElement: searchableArticles.map((article, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: article.title,
@@ -114,7 +122,7 @@ const policyListJsonLd = {
 };
 const policyCollectionData = {
   about: ['재취업지원서비스', '재취업지원서비스 기업컨설팅', '중장년 경력지원'],
-  hasPart: articles.map((article) => ({
+  hasPart: searchableArticles.map((article) => ({
     '@type': 'Article',
     headline: article.title,
     url: new URL(article.href, 'https://www.careerservice.co.kr').toString(),
