@@ -40,13 +40,13 @@ try {
     const text = await panel.innerText();
     for (const copy of exactCopy) assert(text.includes(copy), copy);
     assert.equal(await panel.locator('details, [hidden]').count(), 0);
-    assert.equal(await page.locator('.policy-row').count(), 10);
+    assert.equal(await page.locator('.policy-row').count(), 11);
     const adopted = '/policy-updates/enterprise-course-budget-2027-approved/';
     assert.equal(await page.locator('.policy-row').first().locator('a').first().getAttribute('href'), adopted);
     assert.equal(await panel.locator(`a[href="${adopted}"]`).count(), 1);
     assert(text.includes('6억원') && text.includes('3,000명'));
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.flatMap(n => JSON.parse(n.textContent)));
-    assert.equal(schemas.find(s => s['@type'] === 'ItemList').numberOfItems, 10);
+    assert.equal(schemas.find(s => s['@type'] === 'ItemList').numberOfItems, 11);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.careerservice.co.kr/policy-updates/');
     const geometry = await page.evaluate(() => {
       const box = s => document.querySelector(s).getBoundingClientRect().toJSON();
@@ -72,9 +72,15 @@ try {
     await page.locator('#policy-reset').click();
     assert.equal(await page.locator('.policy-row:visible').count(), 10);
     assert.equal(await page.locator('#policy-search').inputValue(), '');
-    assert.equal(await page.locator('#policy-page-info').innerText(), '1 / 1 페이지');
+    assert.equal(await page.locator('#policy-page-info').innerText(), '1 / 2 페이지');
     assert(await page.locator('#policy-pagination button').first().isDisabled());
+    await page.locator('#policy-pagination button').last().click();
+    assert.equal(await page.locator('.policy-row:visible').count(), 1);
+    assert.equal(await page.locator('#policy-page-info').innerText(), '2 / 2 페이지');
     assert(await page.locator('#policy-pagination button').last().isDisabled());
+    await page.locator('#policy-pagination button').first().click();
+    assert.equal(await panel.locator('a[href="/policy-updates/reemployment-decree-2026/"]').count(), 1);
+    assert(text.includes('제36815호'));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     for (const href of await panel.locator('a').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))) {
       assert.equal((await page.request.get(`${base}${href}?verify=${cache}`)).status(), 200);

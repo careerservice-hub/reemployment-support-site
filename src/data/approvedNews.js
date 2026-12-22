@@ -204,7 +204,8 @@ export const approvedNews = [
     "sourceDate": "2026-05-29",
     "sourceTitle": "재취업지원서비스 제도 관련 고령자고용법 시행령 입법예고",
     "sourceIds": [
-      "report:19456"
+      "report:19456",
+      "decree:36815"
     ],
     "sourceUrl": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19456",
     "sources": [
@@ -215,9 +216,13 @@ export const approvedNews = [
       {
         "label": "정책브리핑 관련 보도",
         "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148965452"
+      },
+      {
+        "label": "국가법령정보센터 개정문·부칙",
+        "url": "https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=002237"
       }
     ],
-    "legalStage": "2026-05-29 입법예고 내용 해설 · 최종 공포·시행 여부 미확인",
+    "legalStage": "2026년 5월 입법예고 당시 해설 · 11월 10일 개정 시행령 공포",
     "sections": [
       {
         "heading": "입법예고안에서 확인한 내용",
@@ -242,27 +247,30 @@ export const approvedNews = [
         ]
       },
       {
-        "heading": "법적 단계 — 입법예고와 현행 법령을 구분합니다",
+        "heading": "후속 소식",
         "paragraphs": [
-          "이 글의 범위는 2026년 5월 29일 입법예고 내용의 해설입니다. 후속 개정의 최종 공포·시행 여부는 확인되지 않았습니다. 확인되지 않았다는 사정이 개정이 없었다는 뜻은 아니며, 이 입법예고 자료를 현행 법령 대신 적용해서는 안 됩니다.",
-          "현재 기준이 필요한 경우 국가법령정보센터에서 시행령의 현행 본문, 개정 이력과 부칙을 확인하고 고용노동부의 후속 안내를 함께 대조해야 합니다."
+          "제공 의무는 2027년 7월 1일부터 500명 이상, 2029년 7월 1일부터 300명 이상으로 확대됩니다."
         ]
       }
     ],
     "relatedLinks": [
+      {
+        "label": "개정 시행령 적용 기준과 제공 기간 특례",
+        "url": "/policy-updates/reemployment-decree-2026/"
+      },
       {
         "label": "5월 14일 제도 개선 방향 해설",
         "url": "/policy-updates/reemployment-service-reform-2026/"
       }
     ],
     "publishedAt": "2026-09-18",
-    "modifiedAt": "2026-09-18",
-    "checkedAt": "2026-09-17",
+    "modifiedAt": "2026-12-22",
+    "checkedAt": "2026-12-22",
     "approval": {
       "decision": "approved",
-      "reference": "user-approved-news-trends-2026-09-18",
-      "date": "2026-09-18",
-      "contentDigest": "20f06524561d50857f1f4910f9b954d7946cedf875dd19b642b431c2a6afeff2",
+      "reference": "user-approved-nosa-20261222",
+      "date": "2026-12-22",
+      "contentDigest": "a2124851ac903d7396d337cda8d4a4f69bce483604df582c1ad3d0dab84ac1c2",
       "noPersonalData": true,
       "noApplicantStories": true
     }
@@ -332,6 +340,14 @@ export const approvedNews = [
     ],
     "relatedLinks": [
       {
+        "label": "노사발전재단 공식 영상으로 운영 사례 보기",
+        "url": "/business-consulting/#consulting-video"
+      },
+      {
+        "label": "영상 구간별 해설",
+        "url": "/news-trends/nosa-consulting-video-2026/"
+      },
+      {
         "label": "9월 15일 재취업지원서비스 우수기업 선정 해설",
         "url": "/policy-updates/excellent-companies-2026/"
       },
@@ -353,13 +369,106 @@ export const approvedNews = [
       }
     ],
     "publishedAt": "2026-10-01",
-    "modifiedAt": "2026-10-01",
-    "checkedAt": "2026-10-01",
+    "modifiedAt": "2026-12-22",
+    "checkedAt": "2026-12-22",
     "approval": {
       "decision": "approved",
-      "reference": "user-request-moel-20026-homepage-update-2026-10-01",
-      "date": "2026-10-01",
-      "contentDigest": "90d059ddf42aedf54c46c24d16c03b23838b1bdc9be13d8230acc34ed0e82b49",
+      "reference": "user-approved-nosa-20261222",
+      "date": "2026-12-22",
+      "contentDigest": "665334df69b8dbcdf0d0a4e798645901624a8eb2d1735b697496c8e3fd7b9a02",
+      "noPersonalData": true,
+      "noApplicantStories": true
+    }
+  },
+  {
+    "id": 6,
+    "slug": "nosa-consulting-video-2026",
+    "category": "기업경력지원",
+    "title": "노사발전재단, 재취업지원서비스 의무대상 확대와 기업 운영 사례 영상 공개",
+    "summary": "교대근무자는 언제 교육을 받고, 교육이 끝난 뒤에는 누구와 진로를 상의할까요? 노사발전재단이 12월 22일 공개한 4분 12초 영상에 두 기업의 답이 담겼습니다.",
+    "source": "노사발전재단",
+    "sourceDate": "2026-12-22",
+    "sourceTitle": "2027년 달라지는 재취업지원서비스! 재취업지원서비스 의무대상 500인 이상 기업으로 확대",
+    "sourceIds": [
+      "youtube:WRtHFD7f0OI",
+      "decree:36815",
+      "report:20026"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=WRtHFD7f0OI",
+    "sources": [
+      {
+        "label": "공식 영상 전체 보기",
+        "url": "https://www.youtube.com/watch?v=WRtHFD7f0OI"
+      },
+      {
+        "label": "00:54 병원 공동 운영",
+        "url": "https://www.youtube.com/watch?v=WRtHFD7f0OI&t=54s"
+      },
+      {
+        "label": "02:04 한국콜마",
+        "url": "https://www.youtube.com/watch?v=WRtHFD7f0OI&t=124s"
+      },
+      {
+        "label": "03:20 의무대상 확대",
+        "url": "https://www.youtube.com/watch?v=WRtHFD7f0OI&t=200s"
+      },
+      {
+        "label": "고용노동부 우수기업 사례",
+        "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20026"
+      },
+      {
+        "label": "국가법령정보센터 개정문·부칙",
+        "url": "https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=002237"
+      }
+    ],
+    "legalStage": "공식 안내 영상 · 기업별 운영 사례는 법정 공통 기준이 아닙니다.",
+    "sections": [
+      {
+        "heading": "00:54 교대근무자의 교육시간",
+        "paragraphs": [
+          "백송의료재단 굿모닝병원은 협력기업과 경력개발지원위원회를 꾸렸습니다. 교육시간을 유급으로 인정하고 근무일을 조정해 현장 근로자의 참여를 도왔습니다."
+        ]
+      },
+      {
+        "heading": "02:04 교육 이후의 상담",
+        "paragraphs": [
+          "한국콜마는 근로자 수요를 반영해 집체교육과 일대일 상담을 연결했습니다. 전담 부서를 정하고 취업규칙에 운영 근거도 마련했습니다."
+        ]
+      },
+      {
+        "heading": "03:20 우리 회사의 준비",
+        "paragraphs": [
+          "2027년 7월 1일부터 500명 이상 기업으로 제공 의무가 확대됩니다. 직전 연도 월말 평균 피보험자 수를 확인한 뒤 현장 책임자와 교육·상담 일정을 조율하세요."
+        ]
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "개정 시행령 해설",
+        "url": "/policy-updates/reemployment-decree-2026/"
+      },
+      {
+        "label": "우수기업 선정 사례",
+        "url": "/policy-updates/excellent-companies-2026/"
+      },
+      {
+        "label": "기업컨설팅 안내",
+        "url": "/business-consulting/#consulting-video"
+      },
+      {
+        "label": "기업컨설팅 사전상담",
+        "url": "/contact/"
+      }
+    ],
+    "publishedAt": "2026-12-22",
+    "modifiedAt": "2026-12-22",
+    "checkedAt": "2026-12-22",
+    "status": "published",
+    "approval": {
+      "decision": "approved",
+      "reference": "user-approved-nosa-20261222",
+      "date": "2026-12-22",
+      "contentDigest": "c536620db47aaef9e55a9a3fb6d0bfc0ccc72ac2aba2986d5b2559c44a14c79d",
       "noPersonalData": true,
       "noApplicantStories": true
     }

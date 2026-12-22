@@ -97,5 +97,58 @@ export const trendSnapshots = [
       "date": "2026-10-01",
       "contentDigest": "e992d9efcecb9ff666b9e3e24d2ae86981751f6d387987268c4321ebcec831e3"
     }
+  },
+  {
+    "id": "2026-asof-20261222",
+    "year": 2026,
+    "asOf": "2026-12-22",
+    "analysisUpdated": "2026-12-22",
+    "label": "2026년 · 12월 22일 자료 기준",
+    "thesis": "기업은 의무 적용일과 근로자가 실제로 참여할 수 있는 일정을 함께 살펴야 합니다.",
+    "axes": [
+      {
+        "title": "지역 연계",
+        "text": "상담 이후 필요한 훈련과 일자리 정보를 지역 고용기관과 연결합니다.",
+        "articleSlug": "regional-midlife-employment-network-2026"
+      },
+      {
+        "title": "사내 운영",
+        "text": "현장과 인사부서가 근무일 조정과 개별상담 안내를 나눠 맡습니다.",
+        "articleSlug": "nosa-consulting-video-2026"
+      },
+      {
+        "title": "적용 시기",
+        "text": "2027년 7월에는 500명 이상, 2029년 7월에는 300명 이상으로 확대됩니다.",
+        "articleSlug": "reemployment-decree-proposal-may-2026"
+      }
+    ],
+    "takeaway": "이직 예정일을 기준으로 교육과 상담이 가능한 날짜를 근무표에 표시해 보세요.",
+    "coverage": "이 게시판의 2026년 해설 6편과 관련 공식자료 8건에 한정합니다.",
+    "comparison": "9월 분석 이후 시행령이 공포돼 단계별 적용일이 확정됐습니다.",
+    "sourceIds": [
+      "decree:36815",
+      "report:18897",
+      "report:18898",
+      "report:18948",
+      "report:19348",
+      "report:19456",
+      "report:20026",
+      "youtube:WRtHFD7f0OI"
+    ],
+    "articleCount": 6,
+    "entryDigests": [
+      "f5f7a52bbafec057e409605f9561d0bac540455708f97025d035bcdb93226ac5",
+      "be3589038d3c2c6a48d4c7fc19085cb9cc0cf76b9e7b125c83109b4dfee66ce2",
+      "bfd5f26d9bc42b051c6f20703447d5aa7273dfcb1a32929b9781a12e067d82fb",
+      "a2124851ac903d7396d337cda8d4a4f69bce483604df582c1ad3d0dab84ac1c2",
+      "665334df69b8dbcdf0d0a4e798645901624a8eb2d1735b697496c8e3fd7b9a02",
+      "c536620db47aaef9e55a9a3fb6d0bfc0ccc72ac2aba2986d5b2559c44a14c79d"
+    ],
+    "approval": {
+      "decision": "approved",
+      "reference": "user-approved-nosa-20261222",
+      "date": "2026-12-22",
+      "contentDigest": "c2c07b179a0c826eeed35fe6dccaa38182e0cf3fb6df457221a70c8a564cf1dd"
+    }
   }
 ];
