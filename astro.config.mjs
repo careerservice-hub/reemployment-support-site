@@ -9,7 +9,7 @@ const casebookPublishedAt = '2026-11-04';
 
 // Update only when the page's searchable content changes, not for visual-only edits.
 const contentLastModified = {
-  '/': '2026-09-07',
+  '/': '2026-12-23',
   '/approach/': '2026-09-07',
   '/business-consulting/': '2026-12-22',
   '/business-consulting-guide/': '2026-12-22',

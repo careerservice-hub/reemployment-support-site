@@ -55,13 +55,31 @@ const link = (path: string) => `${base}${path}`;
       </nav>
     </div>
   </section>
+  <section id="biz" class="home05-film home05-wrap" aria-labelledby="biz-film-title" tabindex="-1">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/WRtHFD7f0OI"
+      title="노사발전재단 공식 영상: 2027년 달라지는 재취업지원서비스와 기업 운영 사례"
+      width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen
+    ></iframe>
+    <div class="home05-film-copy">
+      <p class="home05-film-source">노사발전재단 공식 영상 · 4분 12초</p>
+      <h2 id="biz-film-title">재취업지원서비스,<br />우리 회사는 어떻게 준비할까요?</h2>
+      <p>2027년 7월 1일부터 재취업지원서비스 제공 의무가 500인 이상 기업으로 확대됩니다. 교대근무자의 교육시간을 확보한 병원과 집체교육에 개별상담을 더한 한국콜마의 사례를 영상으로 살펴보세요.</p>
+      <div class="home05-film-links">
+        <a href="/business-consulting/">기업컨설팅 자세히 보기</a>
+        <a href="/contact/?preset=business-next-year#consultation-request">사전상담 신청</a>
+        <a href="https://www.youtube.com/watch?v=WRtHFD7f0OI" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 보기 (새 창)">유튜브에서 보기</a>
+      </div>
+    </div>
+  </section>
   <section class="home05-services home05-wrap" aria-labelledby="choose">
     <div class="home05-sectionhead">
       <h2 id="choose">어떤 지원이 필요하신가요?</h2>
       <a class="home05-guide" href={link('career-support/')}>서비스 전체 안내&nbsp; ›</a>
     </div>
     <div class="home05-grid">
-      <article id="biz" class="home05-tile" tabindex="-1">
+      <article id="biz-details" class="home05-tile" tabindex="-1">
         <p class="home05-label">
           <span class="home05-business-name">재취업지원서비스 기업컨설팅</span>
           <a class="home05-name-detail" href={link('business-consulting/')} aria-label="재취업지원서비스 기업컨설팅 자세히 보기">재취업지원서비스 기업컨설팅</a>

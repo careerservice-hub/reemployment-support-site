@@ -130,9 +130,9 @@
    Keep the full closure notice and the original primary buttons at reading size. */
 .home05-name-detail { display: none; }
 @media (760px < width < 900px) {
-  #biz .home05-label { display: flex; }
-  #biz .home05-business-name, #biz .home05-decision .home05-detail-link { display: none; }
-  #biz .home05-name-detail {
+  #biz-details .home05-label { display: flex; }
+  #biz-details .home05-business-name, #biz-details .home05-decision .home05-detail-link { display: none; }
+  #biz-details .home05-name-detail {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -142,6 +142,46 @@
     text-decoration: underline;
     text-underline-offset: .23em;
   }
-  #biz .home05-flow { margin-bottom: 12px; }
-  #biz .home05-decision { padding-top: 9px; }
+  #biz-details .home05-flow { margin-bottom: 12px; }
+  #biz-details .home05-decision { padding-top: 9px; }
+}
+
+/* Featured consulting video between the masthead and service cards. */
+.home05-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 44px);
+  margin-top: clamp(28px, 4vw, 60px);
+  padding: clamp(20px, 2.4vw, 36px);
+  background: #f1f7fc;
+  border: 1px solid #dce9f4;
+  border-radius: 24px;
+  scroll-margin-top: 20px;
+}
+.home05-film iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 14px;
+  background: #142b40;
+}
+.home05-film-copy p { margin: 0; line-height: 1.65; color: #364c60; }
+.home05-film-copy .home05-film-source { color: #165881; font-size: .88rem; font-weight: 700; }
+.home05-film h2 { margin: 10px 0 14px; line-height: 1.3; font-size: clamp(1.4rem, 2.15vw, 2rem); text-wrap: balance; }
+.home05-film-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 18px; }
+.home05-film-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: .92rem; font-weight: 650; color: #174763; text-underline-offset: .22em; }
+.home05-film-links a:first-child { padding: 8px 18px; background: #174763; color: white; border-radius: 24px; }
+.home05-film-links a:not(:first-child) { text-decoration: underline; }
+@media (max-width: 860px) {
+  .home05-film { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; border-radius: 20px; }
+  .home05-film-copy p { font-size: .94rem; }
+  .home05-film-links { margin-top: 14px; }
+}
+@media (max-width: 480px) {
+  .home05-film-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .home05-film-links a:first-child { grid-column: 1 / -1; }
+  .home05-film h2 { font-size: clamp(1.2rem, 5.4vw, 1.5rem); }
 }
