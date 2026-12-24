@@ -1176,8 +1176,6 @@ body {
 .recruitment-summary .eligibility-note { margin-top: 5px; color: #515154; font-size: .86rem; font-weight: 650; line-height: 1.4; }
 .recruitment-source { color: #6e6e73; font-size: .9rem; }
 .recruitment-period { margin: 16px 0 0; color: #6e6e73; text-align: center; font-size: .92rem; }
-.recruitment-details { max-width: 880px; margin: 22px auto 0; border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); }
-.recruitment-details summary { padding: 16px 4px; color: #1d1d1f; font-weight: 700; text-align: center; cursor: pointer; }
 .recruitment-detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px 0 22px; }
 .recruitment-detail-grid div { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.78); }
 .recruitment-detail-grid h3 { margin: 0 0 9px; color: #1d1d1f; font-size: 1rem; }

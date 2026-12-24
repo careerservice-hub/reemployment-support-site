@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 const base = process.env.PREPARATION_CHECK_BASE_URL || 'http://127.0.0.1:4362';
 assert.equal(new URL(base).hostname, '127.0.0.1');
 const artifacts = resolve(process.env.PREPARATION_CHECK_ARTIFACTS || '../reemployment-training-link-20260922-evidence');
-const baseline = 'ee94eff877a80efbac70f778fe33b90768378fb1';
+const baseline = '1bcfbab326ed17e711dc484fd8eefb51f059e44e';
 const sourcePath = 'src/pages/business-consulting.astro';
 const oldSource = execFileSync('git', ['show', `${baseline}:${sourcePath}`], { encoding: 'utf8' });
 const source = await readFile(sourcePath, 'utf8');
@@ -19,8 +19,8 @@ const data = vm.runInNewContext(`${arrays(oldSource)}; ({readinessItems,steps,su
 const compact = s => s.replace(/\s+/g, '');
 const expected = [
   ...data.readinessItems.map(([title, detail]) => title + detail),
-  ...data.steps.map(([, title,, detail]) => title + ' 단계' + detail),
   ...data.supportTypes.map(([title,, detail]) => title + detail),
+  ...data.steps.map(([, title,, detail]) => title + ' 단계' + detail),
   ...data.practicalChecks.map(({title, criteria, materials}) => title + '세부 확인 기준' + criteria.join('') + '준비자료' + materials),
   ...data.outputItems.map(([title,, detail]) => title + detail),
 ].map(compact);
@@ -32,7 +32,11 @@ for (const [start, end] of [['<div class="privacy-box">', '<div class="form-acti
   assert.equal(contact.slice(contact.indexOf(start), contact.indexOf(end, contact.indexOf(start))), oldContact.slice(oldContact.indexOf(start), oldContact.indexOf(end, oldContact.indexOf(start))));
 }
 for (const path of ['src/pages/career-planning.astro', 'src/pages/privacy.astro']) {
-  assert.equal(await readFile(path, 'utf8'), execFileSync('git', ['show', `${baseline}:${path}`], { encoding: 'utf8' }));
+  const original = execFileSync('git', ['show', `${baseline}:${path}`], { encoding: 'utf8' });
+  const expectedPage = path.endsWith('career-planning.astro')
+    ? original.replace('https://www.nosa.or.kr/board/bltnMngr?boardId=nosa202109&amp;bltnNo=11780540696956&amp;', 'https://biz.nosa.or.kr/portal/biz/notice/senior/careerPlanning.do')
+    : original;
+  assert.equal(await readFile(path, 'utf8'), expectedPage);
 }
 await mkdir(artifacts, { recursive: true });
 const browser = await chromium.launch();
@@ -57,7 +61,7 @@ const bounds = async label => {
     const failures = [];
     if (document.documentElement.scrollWidth > innerWidth) failures.push('page overflow');
     const visible = el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
-    for (const el of document.querySelectorAll('#company-staff-training, #company-staff-training *, #recruitment-history, .business-guide-entry, .faq-item[open], .consultation-form')) {
+    for (const el of document.querySelectorAll('#company-staff-training, #company-staff-training *, .recruitment-notice, .business-guide-entry, .faq-item[open], .consultation-form')) {
       if (!visible(el)) continue;
       const r = el.getBoundingClientRect();
       if (r.left < -1 || r.right > innerWidth + 1) failures.push(`${el.tagName}.${el.className}: outside viewport`);
@@ -82,7 +86,7 @@ try {
     }
     await page.goto(base + '/business-consulting/', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('.page-next-actions-grid[aria-label="기업컨설팅 상세 안내"] > a').count(), 3);
-    assert.equal(await page.locator('#recruitment-history').evaluate(el => el.open), false);
+    assert.equal(await page.locator('#recruitment-history, a[href*="boardId=nosa05"]').count(), 0);
     await shot(`${width}-business-quick-adjacent`, page.locator('.business-guide-entry'));
     await shot(`${width}-business-closure-adjacent`, page.locator('.recruitment-notice'));
     await page.locator('a[href="#company-staff-training"]').click();
@@ -97,15 +101,9 @@ try {
     assert.ok((await external.boundingBox()).height >= 44);
     await shot(`${width}-business-training`, card);
     await shot(`${width}-business-practical-adjacent`, card.locator('..'));
-    const history = page.locator('#recruitment-history');
-    await history.locator(':scope > summary').click();
-    assert.equal(await history.evaluate(el => el.open), true);
-    assert.deepEqual((await page.locator('.round-status').allTextContents()).map(s => s.trim()), ['접수 종료', '접수 종료']);
-    await page.locator('.recruitment-details .recruitment-details > summary').click();
-    await bounds(`${width} recruitment history all open`);
-    await shot(`${width}-business-history-open`, page.locator('.recruitment-notice'));
-    await history.locator(':scope > summary').press('Enter');
-    assert.equal(await history.evaluate(el => el.open), false);
+    const notice = page.locator('.recruitment-notice');
+    assert.ok((await notice.innerText()).includes('2026년 기업컨설팅 모집은 종료되었습니다.'));
+    assert.equal(await notice.locator('.recruitment-actions a').getAttribute('href'), '/contact/?preset=business-next-year#consultation-request');
     const details = page.locator('details.business-inline-details');
     assert.equal(await details.count(), 21);
     assert.deepEqual((await page.locator('.business-inline-content').allTextContents()).map(compact), expected);
@@ -147,7 +145,7 @@ try {
     for (let i = 0; i < schema.length; i++) {
       const f = faqs.nth(i);
       assert.equal(compact(await f.locator('summary').textContent()), compact(schema[i].name));
-      const paragraphs = (await f.locator('p').allTextContents()).join(' ');
+      const paragraphs = (await f.locator(':scope > :not(summary)').allTextContents()).join(' ');
       assert.equal(compact(paragraphs), compact(schema[i].acceptedAnswer.text));
     }
     report.faqPairs = schema.length;
@@ -213,7 +211,7 @@ try {
   await page.goto(base + '/business-consulting/');
   await page.evaluate(() => { dispatchEvent(new Event('pageshow')); document.dispatchEvent(new Event('visibilitychange')); });
   await page.clock.runFor(60001);
-  assert.equal((await page.locator('[data-recruitment-confirmed-closed="true"]').textContent()).trim(), '접수 종료');
+  assert.ok((await page.locator('.recruitment-notice').innerText()).includes('2026년 기업컨설팅 모집은 종료되었습니다.'));
   assert.equal(await page.locator('.recruitment-round.current').count(), 0);
   assert.deepEqual(errors, []);
   report.status = 'PASS';

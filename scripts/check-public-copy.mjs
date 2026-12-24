@@ -20,37 +20,35 @@ const business = await readFile('dist/business-consulting/index.html', 'utf8');
 for (const stale of ['현재 5차 모집과 다음 6차', '현재 접수 중', '다음 차수 사전 안내', '2026. 8. 31.~9. 22.']) {
   assert(!business.includes(stale), `Stale recruitment copy: ${stale}`);
 }
-assert(business.includes('2026년 기업컨설팅은 6차까지 모집이 종료되었습니다.'), 'Confirmed recruitment closure missing');
-const history = business.match(/<details\b[^>]*id="recruitment-history"[^>]*>([\s\S]*?)<\/details>/)?.[1];
-assert(history, 'Recruitment history disclosure missing');
-assert(history.includes('2026년 모집·선정 공고 보기'), 'History summary missing');
-const rows = [...history.matchAll(/<tbody[^>]*>([\s\S]*?)<\/tbody>/g)][0]?.[1].match(/<tr\b/g) || [];
-assert.equal(rows.length, 6, 'History must contain six paired rounds');
-const expectedIds = ['11773634627231', '11776393950070', '11776645941501', '11779411159512', '11779758214166', '11782435091662', '11782695396958', '11785477449530', '11785485331738', '11788498753242', '11788226445943', '11790646998545'];
-const table = history.match(/<table\b[^>]*>([\s\S]*?)<\/table>/)?.[1];
-const links = [...table.matchAll(/<a\b([^>]*)href="([^"]+)"([^>]*)>/g)];
-assert.equal(links.length, 12, 'History must contain twelve official notice links');
-assert.deepEqual(links.map(([, , href]) => new URL(href.replaceAll('&amp;', '&')).searchParams.get('bltnNo')), expectedIds, 'Official notice order or IDs differ');
-for (const [, before, href, after] of links) {
-  const url = new URL(href.replaceAll('&amp;', '&'));
-  assert.equal(url.origin, 'https://www.nosa.or.kr');
-  assert.equal(url.pathname, '/board/read.brd');
-  assert.equal(url.searchParams.get('boardId'), 'nosa05');
-  const attributes = before + after;
-  assert(attributes.includes('target="_blank"') && attributes.includes('noopener noreferrer') && attributes.includes('(새 창)'), 'External link safety or accessible new-window label missing');
+for (const file of ['index.html', 'business-consulting/index.html', 'business-consulting-guide/index.html', 'career-support/index.html', 'contact/index.html', 'llms.txt']) {
+  const copy = await readFile(`dist/${file}`, 'utf8');
+  assert(copy.includes('2026년 기업컨설팅 모집은 종료'), `${file}: recruitment closure missing`);
+  assert(!copy.includes('6차까지'), `${file}: obsolete round limit`);
 }
-for (let round = 1; round <= 6; round++) {
-  assert(history.includes(`${round}차 모집${round === 5 ? ' 변경' : ''}공고`), `Recruitment label missing: ${round}`);
-  assert(history.includes(`${round}차 선정공고`), `Selection label missing: ${round}`);
+for (const stale of ['recruitment-history', '2026년 모집·선정 공고 보기', 'boardId=nosa05', '/board/fileMngr']) {
+  assert(!business.includes(stale), `Retired recruitment notice: ${stale}`);
 }
-const selectionCell = [...history.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].at(-1)?.[1];
-assert(selectionCell?.includes('11790646998545') && selectionCell.includes('9. 29. ↗'), 'Sixth selection notice/date missing');
+assert(business.includes('href="/contact/?preset=business-next-year#consultation-request"'));
+assert(business.includes('사전상담은 공식 사업 신청이 아닙니다.'));
+const portal = 'https://biz.nosa.or.kr/portal/biz/notice/senior/';
+for (const [page, service] of [
+  ['', 'reemployConsulting'], ['business-consulting-guide/', 'reemployConsulting'],
+  ['employment-support/', 'seniorEmployer'], ['faq/', 'careerPlanning'], ['career-planning/', 'careerPlanning'],
+  ['career-planning/guides/basic/', 'careerPlanning'], ['career-planning/guides/advanced/', 'careerPlanning'],
+]) {
+  const html = await readFile(`dist/${page}index.html`, 'utf8');
+  assert(html.includes(`href="${portal}${service}.do"`), `${page}: missing official service link`);
+}
+const bookUrl = 'https://www.nosa.or.kr/portal/pr/data/bestCaseDetail.jsp?bltnNo=';
+const bookIds = ['11764828906733', '11707210912826', '11675061344483', '11643004158183'];
+for (const id of bookIds) assert(business.includes(`href="${bookUrl}${id}"`));
+const books = JSON.parse(await readFile('dist/data/casebooks-public.json', 'utf8'));
+assert.equal(books.length, 63);
+for (const book of books) {
+  const html = await readFile(`dist/casebooks/${book.id}/index.html`, 'utf8');
+  assert(bookIds.some(id => html.includes(`href="${bookUrl}${id}"`) && JSON.stringify(book).includes(bookUrl + id)), `${book.id}: casebook source mismatch`);
+}
 for (const removed of ['노사발전재단의 2026. 9. 29. 선정공고에 따르면', '총 59개사', '9월 30일(수)부터 컨설팅 제공 예정', '02-6021-1135, 1157', '6차 지원사업장 선정 명단']) {
   assert(!business.includes(removed), `Removed selection copy returned: ${removed}`);
 }
-for (const forbidden of ['발표 예정', '누적', '수행실적', '60개사']) {
-  assert(!history.includes(forbidden), `Invalid selection copy: ${forbidden}`);
-}
-assert.equal((history.match(/<a\b/g) || []).length, 12, 'History must contain only the twelve table notice links');
-assert(!history.includes('/board/fileMngr'), 'Removed selection attachment returned');
 console.log(`Public copy passed: 3 eligibility pages, ${faqNode.mainEntity.length} FAQ pairs and recruitment notice`);
